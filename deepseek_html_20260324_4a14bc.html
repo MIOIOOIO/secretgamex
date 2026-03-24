@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HirushanMinigames · DailyCollab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1a 0%, #05080f 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+            color: #edf2ff;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header with HirushanMinigames branding */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(168, 85, 247, 0.5);
+        }
+
+        .title-section h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #c084fc, #f97316, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-label {
+            background: #f9731620;
+            border: 1px solid #f9731660;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fdba74;
+            letter-spacing: 0.5px;
+        }
+
+        .daily-badge {
+            background: #8b5cf620;
+            border: 1px solid #a78bfa60;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #c4b5fd;
+        }
+
+        .user-card {
+            background: #1e293bb3;
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #475569;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(145deg, #f97316, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        #usernameDisplay {
+            font-weight: 600;
+        }
+
+        .btn-outline-sm {
+            background: transparent;
+            border: 1px solid #f97316;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.2s;
+            color: #fdba74;
+        }
+
+        .btn-outline-sm:hover {
+            background: #f9731630;
+        }
+
+        /* main dashboard */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+        }
+
+        /* feed panel */
+        .feed-panel {
+            flex: 2;
+            min-width: 280px;
+            background: #0f172ad9;
+            backdrop-filter: blur(8px);
+            border-radius: 1.8rem;
+            border: 1px solid #334155;
+            padding: 1.5rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .feed-header h2 {
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes-container {
+            max-height: 62vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-right: 5px;
+        }
+
+        .note-item {
+            background: #0a0f1cee;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border-left: 4px solid #f97316;
+            transition: all 0.1s ease;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .note-author-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+
+        .author-badge {
+            background: #1e2a47;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .timestamp {
+            color: #7c8db0;
+            font-size: 0.7rem;
+        }
+
+        .note-text {
+            font-size: 1rem;
+            line-height: 1.45;
+            margin: 10px 0;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .vote-zone {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 12px;
+        }
+
+        .vote-btn {
+            background: #1e2a3e;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #cbd5ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.1s;
+        }
+
+        .vote-btn.upvoted {
+            background: #f97316;
+            color: white;
+            box-shadow: 0 0 6px #f97316;
+        }
+
+        .vote-btn.downvoted {
+            background: #991b1b;
+            color: #ffcdcd;
+        }
+
+        .score-badge {
+            background: #01061480;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-weight: bold;
+            min-width: 48px;
+            text-align: center;
+        }
+
+        .delete-note {
+            margin-left: auto;
+            background: #4a1e2c;
+            border: none;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            color: #ffb3b3;
+        }
+
+        /* right panel */
+        .action-panel {
+            flex: 1.1;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .create-card, .users-card, .daily-limit-card {
+            background: #0f172ad9;
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            border: 1px solid #334155;
+            padding: 1.3rem;
+        }
+
+        .create-card h3, .users-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            background: #010614;
+            border: 1px solid #3b4259;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            color: #f1f5f9;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .post-btn {
+            background: #f97316;
+            width: 100%;
+            margin-top: 0.8rem;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .post-btn:hover {
+            background: #ea580c;
+            transform: scale(0.98);
+        }
+
+        .users-list {
+            max-height: 180px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .user-chip {
+            background: #1e293b;
+            border-radius: 40px;
+            padding: 0.4rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        .daily-limit-card {
+            background: #2d1f2ecc;
+            border-left: 4px solid #f97316;
+        }
+
+        .limit-message {
+            font-size: 0.85rem;
+            color: #fed7aa;
+        }
+
+        .join-area {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        #newUsernameInput {
+            flex: 1;
+            background: #010614;
+            border: 1px solid #f9731680;
+            border-radius: 40px;
+            padding: 0.5rem 0.8rem;
+            color: white;
+        }
+
+        .small-btn {
+            background: #334155;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #9ca3af;
+            border-top: 1px solid #25324e;
+            padding-top: 1rem;
+        }
+
+        .warning-text {
+            color: #f97316;
+            font-weight: 500;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="title-section">
+            <h1>🎮 HirushanMinigames · CollabBoard</h1>
+            <div style="display: flex; gap: 8px; margin-top: 6px;">
+                <span class="brand-label">🔥 HirushanMinigames</span>
+                <span class="daily-badge">🐣 1 new user per day (UTC)</span>
+            </div>
+        </div>
+        <div class="user-card" id="userWidget">
+            <div class="avatar" id="avatarLetter">?</div>
+            <span id="usernameDisplay">Not joined</span>
+            <button id="editProfileBtn" class="btn-outline-sm">✏️ rename</button>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- FEED: realtime notes with votes -->
+        <div class="feed-panel">
+            <div class="feed-header">
+                <h2>📢 Community whispers · realtime votes</h2>
+                <div style="font-size:0.7rem;">⚡ live sync</div>
+            </div>
+            <div id="notesFeed" class="notes-container">
+                <div class="empty-state">✨ No notes yet. Be the first to write!</div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: create note + users + daily limit -->
+        <div class="action-panel">
+            <div class="create-card">
+                <h3>✍️ Write (anyone can post)</h3>
+                <textarea id="newNoteText" rows="3" placeholder="Share your thought, secret, or idea... voting is open!"></textarea>
+                <button id="publishNoteBtn" class="post-btn">📢 Publish note</button>
+            </div>
+
+            <div class="daily-limit-card" id="dailyLimitBox">
+                <h3>🚪 Join the community</h3>
+                <div id="limitStatus" class="limit-message">Checking daily limit...</div>
+                <div class="join-area">
+                    <input type="text" id="newUsernameInput" placeholder="Choose nickname (3-15 chars)" maxlength="20">
+                    <button id="attemptJoinBtn" class="small-btn">➕ Join as new user</button>
+                </div>
+                <p style="font-size:0.65rem; margin-top:8px;">✨ Only ONE new user can join every 24h (UTC day). Existing users can rename anytime.</p>
+            </div>
+
+            <div class="users-card">
+                <h3>👥 Active members</h3>
+                <div id="activeUsersList" class="users-list">
+                    <div>-- loading users --</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        🎮 <strong>HirushanMinigames CollabBoard</strong> · Real-time via BroadcastChannel + localStorage. Anyone can write & vote instantly. 
+        <strong>Daily rule: max 1 new user per calendar day (UTC).</strong> Existing users can change nickname freely.
+    </div>
+</div>
+
+<script>
+    // ---------- DATA MODELS ----------
+    // notes: [{ id, text, authorId, authorName, createdAt, votesUp: [userId], votesDown: [userId], score }]
+    // users: Map userId -> { name, createdAt, lastSeen }
+    // dailyJoinLog: { lastJoinDate: string (YYYY-MM-DD), count: number }   // enforce at most 1 per UTC day
+    
+    let notesMap = new Map();      // id -> note object
+    let usersMap = new Map();      // userId -> user obj
+    let dailyJoinRecord = { lastJoinDate: null, count: 0 };
+    
+    // current session user
+    let currentUserId = null;
+    let currentUserName = null;
+    
+    // Helper: generate id
+    function genId() { return Date.now() + '-' + Math.random().toString(36).substring(2, 10); }
+    
+    // get today's UTC date string YYYY-MM-DD
+    function getUTCDateStr() {
+        const now = new Date();
+        return now.toISOString().split('T')[0];
+    }
+    
+    // Load daily limit record from localStorage
+    function loadDailyLimit() {
+        const stored = localStorage.getItem("hirushan_dailycollab_joinLimit");
+        if (stored) {
+            try {
+                dailyJoinRecord = JSON.parse(stored);
+                if (!dailyJoinRecord.lastJoinDate || typeof dailyJoinRecord.count !== 'number') {
+                    dailyJoinRecord = { lastJoinDate: null, count: 0 };
+                }
+            } catch(e) { dailyJoinRecord = { lastJoinDate: null, count: 0 }; }
+        } else {
+            dailyJoinRecord = { lastJoinDate: null, count: 0 };
+        }
+        // reset if date changed
+        const today = getUTCDateStr();
+        if (dailyJoinRecord.lastJoinDate !== today) {
+            dailyJoinRecord = { lastJoinDate: today, count: 0 };
+            saveDailyLimit();
+        }
+    }
+    
+    function saveDailyLimit() {
+        localStorage.setItem("hirushan_dailycollab_joinLimit", JSON.stringify(dailyJoinRecord));
+    }
+    
+    // Check if new user registration is allowed today
+    function canRegisterNewUser() {
+        const today = getUTCDateStr();
+        if (dailyJoinRecord.lastJoinDate !== today) {
+            return true;
+        }
+        return dailyJoinRecord.count < 1;   // max 1 per day
+    }
+    
+    // Register a new user (only if under limit)
+    function registerNewUser(userName) {
+        if (!canRegisterNewUser()) {
+            return { success: false, reason: "Daily limit reached: only ONE new user can join per day. Try again tomorrow (UTC)." };
+        }
+        if (!userName || userName.trim().length < 3) return { success: false, reason: "Nickname must be at least 3 characters." };
+        const newId = "user_" + genId();
+        const finalName = userName.trim().substring(0, 20);
+        usersMap.set(newId, { name: finalName, createdAt: Date.now(), lastSeen: Date.now() });
+        persistUsers();
+        // increment daily counter
+        dailyJoinRecord.count += 1;
+        saveDailyLimit();
+        // also set as current user
+        currentUserId = newId;
+        currentUserName = finalName;
+        localStorage.setItem("hirushan_currentUserId", currentUserId);
+        localStorage.setItem("hirushan_currentUserName", currentUserName);
+        updateUserUI();
+        updateActiveUsersList();
+        broadcast({ type: "USER_UPDATE", users: serializeUsers() });
+        return { success: true };
+    }
+    
+    // Existing user rename (no daily limit)
+    function renameCurrentUser(newName) {
+        if (!currentUserId) { alert("You must join first."); return false; }
+        if (!newName || newName.trim().length < 2) return false;
+        if (usersMap.has(currentUserId)) {
+            usersMap.get(currentUserId).name = newName.trim().substring(0, 20);
+            usersMap.get(currentUserId).lastSeen = Date.now();
+            currentUserName = usersMap.get(currentUserId).name;
+            localStorage.setItem("hirushan_currentUserName", currentUserName);
+            persistUsers();
+            updateUserUI();
+            updateActiveUsersList();
+            // update authorName in notes where authorId === currentUserId
+            for (let note of notesMap.values()) {
+                if (note.authorId === currentUserId) {
+                    note.authorName = currentUserName;
+                }
+            }
+            persistNotes();
+            renderNotesFeed();
+            broadcast({ type: "NOTES_UPDATE", notes: serializeNotes() });
+            broadcast({ type: "USER_UPDATE", users: serializeUsers() });
+            return true;
+        }
+        return false;
+    }
+    
+    // Load all persisted data (empty start)
+    function loadData() {
+        // load notes
+        const storedNotes = localStorage.getItem("hirushan_dailycollab_notes");
+        if (storedNotes) {
+            try {
+                const parsed = JSON.parse(storedNotes);
+                notesMap.clear();
+                parsed.forEach(n => notesMap.set(n.id, n));
+            } catch(e) {}
+        } else {
+            // Start TOTALLY EMPTY - no seed notes as requested
+            notesMap.clear();
+            persistNotes();
+        }
+        
+        // load users
+        const storedUsers = localStorage.getItem("hirushan_dailycollab_users");
+        if (storedUsers) {
+            try {
+                const parsedUsers = JSON.parse(storedUsers);
+                usersMap.clear();
+                Object.entries(parsedUsers).forEach(([id, u]) => usersMap.set(id, u));
+            } catch(e) {}
+        } else {
+            // Empty users map, no pre-existing users
+            usersMap.clear();
+            persistUsers();
+        }
+        
+        // load current user session
+        let storedId = localStorage.getItem("hirushan_currentUserId");
+        let storedName = localStorage.getItem("hirushan_currentUserName");
+        if (storedId && usersMap.has(storedId)) {
+            currentUserId = storedId;
+            currentUserName = usersMap.get(storedId).name;
+        } else {
+            currentUserId = null;
+            currentUserName = null;
+        }
+        
+        if (!currentUserId) {
+            document.getElementById("usernameDisplay").innerText = "👻 not joined";
+            document.getElementById("avatarLetter").innerText = "?";
+        } else {
+            updateUserUI();
+        }
+        updateDailyLimitUI();
+        updateActiveUsersList();
+        renderNotesFeed();
+    }
+    
+    function updateNoteScoreLocal(note) {
+        note.score = (note.votesUp.length - note.votesDown.length);
+    }
+    
+    function persistNotes() {
+        const notesArr = Array.from(notesMap.values());
+        localStorage.setItem("hirushan_dailycollab_notes", JSON.stringify(notesArr));
+    }
+    
+    function persistUsers() {
+        const usersObj = {};
+        for (let [id, u] of usersMap.entries()) usersObj[id] = u;
+        localStorage.setItem("hirushan_dailycollab_users", JSON.stringify(usersObj));
+    }
+    
+    function serializeNotes() { return Array.from(notesMap.values()); }
+    function serializeUsers() {
+        const obj = {};
+        for (let [id, u] of usersMap.entries()) obj[id] = u;
+        return obj;
+    }
+    
+    // voting logic
+    function voteOnNote(noteId, type) {
+        if (!currentUserId) { alert("Please join the community first (use 'Join as new user' button)."); return; }
+        const note = notesMap.get(noteId);
+        if (!note) return;
+        // remove previous vote
+        const upIndex = note.votesUp.indexOf(currentUserId);
+        if (upIndex !== -1) note.votesUp.splice(upIndex, 1);
+        const downIndex = note.votesDown.indexOf(currentUserId);
+        if (downIndex !== -1) note.votesDown.splice(downIndex, 1);
+        if (type === 'up') note.votesUp.push(currentUserId);
+        else if (type === 'down') note.votesDown.push(currentUserId);
+        updateNoteScoreLocal(note);
+        persistNotes();
+        renderNotesFeed();
+        broadcast({ type: "NOTES_UPDATE", notes: serializeNotes() });
+    }
+    
+    function addNewNote(text) {
+        if (!currentUserId) { alert("You must join the community first (one user per day). Click 'Join as new user'."); return; }
+        if (!text.trim()) return alert("Write something first");
+        if (text.length > 600) return alert("Max 600 chars");
+        const newNote = {
+            id: genId(),
+            text: text.trim(),
+            authorId: currentUserId,
+            authorName: currentUserName,
+            createdAt: Date.now(),
+            votesUp: [],
+            votesDown: [],
+            score: 0
+        };
+        notesMap.set(newNote.id, newNote);
+        persistNotes();
+        renderNotesFeed();
+        broadcast({ type: "NOTES_UPDATE", notes: serializeNotes() });
+        document.getElementById("newNoteText").value = "";
+    }
+    
+    function deleteNoteById(noteId) {
+        const note = notesMap.get(noteId);
+        if (!note) return;
+        if (note.authorId !== currentUserId) {
+            alert("You can only delete your own notes.");
+            return;
+        }
+        if (confirm("Permanently delete this note?")) {
+            notesMap.delete(noteId);
+            persistNotes();
+            renderNotesFeed();
+            broadcast({ type: "NOTES_UPDATE", notes: serializeNotes() });
+        }
+    }
+    
+    function updateUserUI() {
+        if (currentUserId) {
+            document.getElementById("usernameDisplay").innerText = currentUserName;
+            document.getElementById("avatarLetter").innerText = currentUserName.charAt(0).toUpperCase();
+        } else {
+            document.getElementById("usernameDisplay").innerText = "🚫 Not joined";
+            document.getElementById("avatarLetter").innerText = "?";
+        }
+    }
+    
+    function updateDailyLimitUI() {
+        const limitDiv = document.getElementById("limitStatus");
+        const canJoin = canRegisterNewUser();
+        if (dailyJoinRecord.lastJoinDate === getUTCDateStr() && dailyJoinRecord.count >= 1) {
+            limitDiv.innerHTML = `<span class="warning-text">⚠️ Daily quota used (1/1). New user registration available tomorrow (UTC).</span>`;
+        } else {
+            limitDiv.innerHTML = `✅ Join slot available today! Only <strong>1 new user per day</strong>. Be the one!`;
+        }
+    }
+    
+    function updateActiveUsersList() {
+        const container = document.getElementById("activeUsersList");
+        if (!container) return;
+        const now = Date.now();
+        const active = Array.from(usersMap.values()).filter(u => (now - (u.lastSeen || 0)) < 120000);
+        if (active.length === 0) {
+            container.innerHTML = '<div class="user-chip">✨ No active members yet. Be the first to join!</div>';
+            return;
+        }
+        let html = '';
+        active.forEach(u => {
+            const isCurr = (currentUserId && usersMap.get(currentUserId)?.name === u.name);
+            html += `<div class="user-chip"><span>${escapeHtml(u.name)} ${isCurr ? '(you)' : ''}</span><span>🟢</span></div>`;
+        });
+        container.innerHTML = html;
+    }
+    
+    function renderNotesFeed() {
+        const container = document.getElementById("notesFeed");
+        if (!container) return;
+        const sorted = Array.from(notesMap.values()).sort((a,b) => b.createdAt - a.createdAt);
+        if (sorted.length === 0) {
+            container.innerHTML = '<div class="empty-state">📭 No notes yet. Be the first to write something!</div>';
+            return;
+        }
+        let html = '';
+        for (let note of sorted) {
+            const hasUp = currentUserId && note.votesUp.includes(currentUserId);
+            const hasDown = currentUserId && note.votesDown.includes(currentUserId);
+            const isAuthor = currentUserId && note.authorId === currentUserId;
+            html += `
+                <div class="note-item" data-id="${note.id}">
+                    <div class="note-author-row">
+                        <span class="author-badge">✍️ ${escapeHtml(note.authorName)}</span>
+                        <span class="timestamp">${formatTime(note.createdAt)}</span>
+                    </div>
+                    <div class="note-text">${escapeHtml(note.text)}</div>
+                    <div class="vote-zone">
+                        <button class="vote-btn upvote-btn ${hasUp ? 'upvoted' : ''}" data-id="${note.id}" data-vote="up">👍 ${hasUp ? 'Upvoted' : 'Upvote'}</button>
+                        <span class="score-badge">${note.score}</span>
+                        <button class="vote-btn downvote-btn ${hasDown ? 'downvoted' : ''}" data-id="${note.id}" data-vote="down">👎 ${hasDown ? 'Downvoted' : 'Downvote'}</button>
+                        ${isAuthor ? `<button class="delete-note" data-id="${note.id}">🗑️ delete</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+        attachVoteEvents();
+        attachDeleteEvents();
+    }
+    
+    function attachVoteEvents() {
+        document.querySelectorAll('.upvote-btn, .downvote-btn').forEach(btn => {
+            btn.removeEventListener('click', handleVoteClick);
+            btn.addEventListener('click', handleVoteClick);
+        });
+    }
+    function handleVoteClick(e) {
+        const btn = e.currentTarget;
+        const noteId = btn.getAttribute('data-id');
+        const voteType = btn.classList.contains('upvote-btn') ? 'up' : 'down';
+        voteOnNote(noteId, voteType);
+    }
+    function attachDeleteEvents() {
+        document.querySelectorAll('.delete-note').forEach(btn => {
+            btn.removeEventListener('click', handleDelete);
+            btn.addEventListener('click', handleDelete);
+        });
+    }
+    function handleDelete(e) {
+        const noteId = e.currentTarget.getAttribute('data-id');
+        deleteNoteById(noteId);
+    }
+    
+    function formatTime(ts) {
+        const diff = Date.now() - ts;
+        if (diff < 60000) return 'just now';
+        if (diff < 3600000) return `${Math.floor(diff/60000)}m ago`;
+        if (diff < 86400000) return `${Math.floor(diff/3600000)}h ago`;
+        return new Date(ts).toLocaleDateString();
+    }
+    
+    function escapeHtml(str) { 
+        if(!str) return ''; 
+        return str.replace(/[&<>]/g, function(m){ 
+            if(m==='&') return '&amp;'; 
+            if(m==='<') return '&lt;'; 
+            if(m==='>') return '&gt;'; 
+            return m;
+        }); 
+    }
+    
+    // realtime broadcast
+    let bc = null;
+    function initBroadcast() {
+        if (window.BroadcastChannel) {
+            bc = new BroadcastChannel('hirushan_dailycollab_sync');
+            bc.onmessage = (e) => {
+                const { type, notes, users } = e.data;
+                if (type === 'NOTES_UPDATE' && notes) {
+                    notesMap.clear();
+                    notes.forEach(n => notesMap.set(n.id, n));
+                    persistNotes();
+                    renderNotesFeed();
+                } else if (type === 'USER_UPDATE' && users) {
+                    usersMap.clear();
+                    Object.entries(users).forEach(([id, u]) => usersMap.set(id, u));
+                    persistUsers();
+                    updateActiveUsersList();
+                    updateUserUI();
+                }
+            };
+        }
+    }
+    function broadcast(msg) { if(bc) bc.postMessage(msg); }
+    
+    // event handlers
+    document.getElementById("publishNoteBtn").addEventListener("click", () => {
+        addNewNote(document.getElementById("newNoteText").value);
+    });
+    document.getElementById("attemptJoinBtn").addEventListener("click", () => {
+        const newName = document.getElementById("newUsernameInput").value.trim();
+        if (!newName) return alert("Enter a nickname");
+        const result = registerNewUser(newName);
+        if (result.success) {
+            alert(`Welcome ${newName}! You joined HirushanMinigames CollabBoard. Daily quota used for today.`);
+            document.getElementById("newUsernameInput").value = '';
+            updateDailyLimitUI();
+            updateActiveUsersList();
+            renderNotesFeed();
+        } else {
+            alert(result.reason);
+        }
+    });
+    document.getElementById("editProfileBtn").addEventListener("click", () => {
+        if (!currentUserId) { alert("You must join first (Join as new user)."); return; }
+        const newNick = prompt("Rename your profile (no daily limit):", currentUserName);
+        if (newNick && newNick.trim()) renameCurrentUser(newNick.trim());
+    });
+    
+    // init
+    loadDailyLimit();
+    loadData();
+    initBroadcast();
+    setInterval(() => {
+        updateActiveUsersList();
+        if (currentUserId && usersMap.has(currentUserId)) {
+            usersMap.get(currentUserId).lastSeen = Date.now();
+            persistUsers();
+        }
+        updateDailyLimitUI();
+    }, 10000);
+</script>
+</body>
+</html>
